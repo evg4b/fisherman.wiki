@@ -1,5 +1,5 @@
 This document contains a quite complex example of how to use fisherman,
-which may not be entirely clear from the documentation
+which may not be entirely clear from the documentation.
 
 ## Commit Message Validation Based on Branch Name
 
@@ -19,3 +19,37 @@ prefix = "{{IssueNumber}}: "
 - For branch `PROJ-1234-fix-bug`, commits must start with `PROJ-1234: `
 - If the branch doesn't match the pattern, no prefix is required
 - The `?` in the extract rule makes this pattern optional
+
+## Add a Commit Message Prefix to Fork
+
+[Fork](https://git-fork.com/) is a UI git client, and it has a commit message template feature.
+But it doesn't support dynamic templates based on the branch name or other variables.
+You can use fisherman to fix this.
+Fork keeps all configuration files in the `.git` directory including `commit_msg_template.txt` which contains the
+template.
+Just 2 rules with conditionals are enough to set the template based on the branch name.
+
+```toml .fisherman.toml
+extract = ["branch?:^(?<IssueNumber>PROJ-\\d+)-.*$"]
+
+[[hooks.post-checkout]]
+type = "write-file"
+when = "is_def_var(\"IssueNumber\")"
+path = "./.git/commit_msg_template.txt"
+content = "{{IssueNumber}}: "
+
+[[hooks.post-checkout]]
+type = "write-file"
+when = "!is_def_var(\"IssueNumber\")"
+path = "./.git/commit_msg_template.txt"
+content = ""
+```
+
+**How it works:**
+
+- For branch `PROJ-1234-fix-bug`, the extracted variable `IssueNumber` will be `PROJ-1234`.
+- The first rule has a condition that checks if the variable `IssueNumber` is defined.
+- If it is defined, the fisherman writes the content `PROJ-1234: ` to the file `.git/commit_msg_template.txt`.
+- The second rule has a condition that checks if the variable `IssueNumber` is not defined.
+- If it is not defined, the fisherman an empty string to the file `.git/commit_msg_template.txt`.
+- Fork will use this file as a commit message template.
