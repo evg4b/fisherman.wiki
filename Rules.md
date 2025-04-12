@@ -1,14 +1,29 @@
 ## Commit message rules
 
-- [Commit message prefix](Commit%20message%20prefix)
-- [Commit message regex](Commit%20message%20regex)
-- [Commit message suffix](Commit%20message%20suffix)
+### Commit message prefix
+
+TBD
+
+### commit-message-regex
+
+TBD
+
+### commit-message-suffix
+
+TBD
 
 ## File system-based rules
 
-- [Write file](Write%20file)
+### write-file
+
+TBD
 
 ## Other rules
 
-- [Exec rule](Exec%20rule)
-- [Shell script](Shell%20script)
+### exec-rule
+
+TBD
+
+### shell-script
+
+TBD 

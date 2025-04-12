@@ -16,7 +16,7 @@ Fisherman enables more sophisticated hook configurations with minimal effort.
 
 ## Key Features
 
-- **Declarative Configuration**: Define hooks using TOML files
+- **Declarative Configuration**: Define hooks using TOML, YAML, JSON files
 - **Context-Aware Rules**: Create hooks that respond to branch names, file paths, and more
 - **Variable Extraction**: Pull information from your environment to use in hook logic
 - **Multiple Hook Types**: Support for all standard Git hooks (pre-commit, commit-msg, etc.)
