@@ -1,67 +1,70 @@
-# Commands
+# CLI Commands
 
-This fisherman provides several commands to manage Git hooks.
-Below are the available commands and their usage.
+Fisherman provides several commands to help you manage Git hooks. This document outlines the available commands and how
+to use them.
 
-## Initialize Hooks
-
-The `init` command initializes hooks for the repository.
-
-### Usage
+## Install
 
 ```sh
-fisherman init [OPTIONS] [HOOKS]
+fisherman install [OPTIONS] [HOOKS]
 ```
 
-### Options
+Installs Git hooks into your repository's `.git/hooks` directory.
 
-- `-f`, `--force`: Force the initialization of the hooks (override existing hooks).
+**Options:**
 
-### Arguments
+- `-f`, `--force` - Overwrite existing hook scripts
 
-- `HOOKS`: Optional list of hooks to initialize. If not provided, all hooks will be initialized.
+**Arguments:**
 
-### Example
+- `HOOKS` - Optional list of specific hooks to install (e.g., pre-commit, commit-msg) If omitted, all hooks configured
+  in .fisherman.toml will be installed
+
+**Example:**
 
 ```sh
-fisherman init --force
+# Install all configured hooks
+fisherman install
+
+# Force install specific hooks
+fisherman install --force pre-commit commit-msg
 ```
 
-## Explain a Hook
-
-The `explain` command explains the behavior of a specific hook.
-
-### Usage
+## Explain
 
 ```sh
 fisherman explain <HOOK>
 ```
 
-### Arguments
+Displays detailed information about a specific hook's configuration and rules.
 
-- `HOOK`: The hook to explain. Must be one of the predefined hooks.
+**Arguments:**
 
-### Example
+- `HOOK` - The Git hook to explain (required)
+
+**Example:**
 
 ```sh
 fisherman explain pre-commit
 ```
 
-## Handle a Hook (INTERNAL)
+Output shows the hook description and all configured rules that will run when the hook is triggered.
 
-The `handle` command handles a specific hook.
-
-### Usage
+# Handle (Internal — not recommended to use)
 
 ```sh
 fisherman handle <HOOK>
 ```
 
-### Arguments
+Executes the specified hook and its associated rules.
+This command is primarily used internally when Git triggers a hook.
+But it can be useful for testing or debugging purposes.
 
-- `HOOK`: The hook to handle. Must be one of the predefined hooks.
+**Arguments:**
 
-### Example
+- `HOOK` - The Git hook to handle (required)
+
+**Example:**
 
 ```sh
 fisherman handle pre-commit
@@ -71,15 +74,14 @@ fisherman handle pre-commit
 
 All commands support the following common options:
 
-- `-h`, `--help`: Print help information.
-- `-V`, `--version`: Print version information.
+- `-h`, `--help` - Print help information.
+- `-V`, `--version` - Print version information.
 
-## Running Commands
 
-To run any of the commands, use the following format:
 
-```sh
-fisherman <COMMAND> [OPTIONS] [ARGUMENTS]
-```
 
-Replace `<COMMAND>`, `[OPTIONS]`, and `[ARGUMENTS]` with the appropriate command, options, and arguments as described above.
+
+
+
+
+
