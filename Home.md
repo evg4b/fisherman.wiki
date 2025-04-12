@@ -25,4 +25,7 @@ See the [CLI Commands documentation](./CLI%20Commands.md) for more details on av
 
 ## Learn More
 
-- [Available rules](./Rules.md)
+- [CLI Commands](./CLI%20Commands) - Learn how to use fisherman commands
+- [Configuration](./Configuration) - Learn how to configure fisherman
+- [Rules](./Rules) - Learn how to use rules in fisherman
+- [Examples of usage](./Examples%20of%20usage) - See more complex examples of fisherman usage

@@ -1,14 +1,14 @@
 ## Commit message rules
 
-- [Commit message prefix](./rules/Commit%20message%20prefix.md)
-- [Commit message regex](./rules/Commit%20message%20regex.md)
-- [Commit message suffix](./rules/Commit%20message%20suffix.md)
+- [Commit message prefix](Commit%20message%20prefix)
+- [Commit message regex](Commit%20message%20regex)
+- [Commit message suffix](Commit%20message%20suffix)
 
 ## File system-based rules
 
-- [Write file](./rules/Write%20file.md)
+- [Write file](Write%20file)
 
 ## Other rules
 
-- [Exec rule](./rules/Exec%20rule.md)
-- [Shell script](./rules/Shell%20script.md)
+- [Exec rule](Exec%20rule)
+- [Shell script](Shell%20script)
