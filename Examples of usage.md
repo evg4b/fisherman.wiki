@@ -1,5 +1,3 @@
-# Examples of usage
-
 This document contains a quite complex example of how to use fisherman,
 which may not be entirely clear from the documentation
 

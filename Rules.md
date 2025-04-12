@@ -1,5 +1,3 @@
-# Rules
-
 ## Commit message rules
 
 - [Commit message prefix](./rules/Commit%20message%20prefix.md)

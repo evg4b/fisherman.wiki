@@ -8,3 +8,4 @@
   - [Write file](rules/Write%20file)
   - [Exec rule](rules/Exec%20rule)
   - [Shell script](rules/Shell%20script)
+- [Examples of usage](Examples%20of%20usage);

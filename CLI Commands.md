@@ -1,5 +1,3 @@
-# CLI Commands
-
 Fisherman provides several commands to help you manage Git hooks. This document outlines the available commands and how
 to use them.
 
