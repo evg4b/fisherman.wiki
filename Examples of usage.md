@@ -53,3 +53,20 @@ content = ""
 - The second rule has a condition that checks if the variable `IssueNumber` is not defined.
 - If it is not defined, the fisherman an empty string to the file `.git/commit_msg_template.txt`.
 - Fork will use this file as a commit message template.
+
+## Branch name validation
+
+Ensure that your branch name follows a specific pattern, such as starting with `feature/` or `bugfix/` and
+does not contain non-ASCII characters.
+
+```toml .fisherman.toml
+[[hooks.pre-push]]
+type = "branch-name-regex"
+expression = "^(feature|bugfix)/[a-zA-Z0-9-_]+$"
+```
+
+**How it works:**
+
+- Validates branch names like `feature/new-feature` or `bugfix/fix-issue`
+- Rejects names with non-ASCII characters or incorrect prefixes
+- The `pre-push` hook ensures this validation before pushing changes and creates a pull request if the branch is valid.
