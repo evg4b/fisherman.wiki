@@ -17,9 +17,35 @@ All rules support these common fields:
 Rules are executed in two modes:
 
 - **Synchronous** - Rules that validate data (e.g., commit message validation, branch name checks). These execute
-  quickly and block the Git operation.
-- **Asynchronous** - Rules that execute external commands (e.g., `exec`, `shell`). These may take longer and run
-  external processes.
+  quickly and block the Git operation. Synchronous rules run sequentially in the order they are defined.
+- **Asynchronous** - Rules that execute external commands (e.g., `exec`, `shell`, `write-file`). These may take longer and run
+  external processes. **Asynchronous rules execute in parallel** to improve performance when multiple async rules are configured.
+
+**Parallel Execution Benefits:**
+
+When multiple asynchronous rules are defined (e.g., running tests, linting, and building), Fisherman executes them
+concurrently using parallel threads. This significantly reduces total execution time compared to running each rule
+sequentially.
+
+**Example:**
+```toml
+# These three async rules will run in parallel
+[[hooks.pre-commit]]
+type = "exec"
+command = "cargo"
+args = ["test"]
+
+[[hooks.pre-commit]]
+type = "exec"
+command = "cargo"
+args = ["clippy"]
+
+[[hooks.pre-commit]]
+type = "shell"
+script = "cargo fmt --check"
+```
+
+If each rule takes 5 seconds, parallel execution completes in ~5 seconds instead of 15 seconds sequentially.
 
 ---
 
@@ -507,9 +533,11 @@ args = ["test"]
 5. **Use conditional execution** - Avoid running unnecessary rules with `when` conditions
 6. **Leverage variables** - Extract information once and reuse it across rules
 7. **Keep scripts focused** - Each rule should have a single, clear responsibility
-8. **Consider performance** - Minimize expensive operations in frequently-used hooks
+8. **Consider performance** - Minimize expensive operations in frequently-used hooks; leverage parallel execution for async rules
 9. **Document complex regex** - Add comments explaining non-obvious patterns
 10. **Use appropriate hooks** - Match rules to the right Git hook for best results
+11. **Design for parallelism** - Ensure async rules are independent and can safely run concurrently
+12. **Avoid shared state** - When using multiple async rules, avoid operations that conflict (e.g., writing to the same file)
 
 ---
 

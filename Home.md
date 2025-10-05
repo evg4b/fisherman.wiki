@@ -23,6 +23,7 @@ Fisherman enables more sophisticated hook configurations with minimal effort.
 - ✅ **Conditional Execution** - Execute rules based on expressions using the `when` parameter
 - ✅ **Template Support** - Use variables in your configurations with `{{variable}}` syntax
 - ✅ **Multiple Scopes** - Global, repository, and local configuration support
+- ✅ **Parallel Execution** - Async rules (exec, shell, write-file) run in parallel for faster hook execution
 - ✅ **Easy Installation** - Single binary, no runtime dependencies
 
 ## Quick Start
