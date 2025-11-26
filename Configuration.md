@@ -125,7 +125,7 @@ extract = [
 ]
 ```
 
-See [Variables and Templates](Variables-and-Templates.md) for more details.
+See [Variables and Templates](./Variables-and-templates) for more details.
 
 ## Hook Configuration
 
@@ -133,7 +133,7 @@ See [Variables and Templates](Variables-and-Templates.md) for more details.
 
 Defines a rule for a specific Git hook. You can define multiple rules for the same hook - they will execute in sequence.
 
-**Supported hooks:** See [Git Hooks](Git-Hooks.md) for the complete list.
+**Supported hooks:** See [Git Hooks](./Git-hooks) for the complete list.
 
 **Example:**
 
@@ -155,7 +155,7 @@ All rules support these common fields:
 
 ## `type` (required)
 
-The type of rule to execute. See [Rules Reference](Rules.md) for available rule types.
+The type of rule to execute. See [Rules Reference](./Rules-reference) for available rule types.
 
 ## `when` (optional)
 
@@ -171,7 +171,7 @@ when = "is_def_var(\"IssueNumber\")"
 prefix = "{{IssueNumber}}: "
 ```
 
-See [Variables and Templates](Variables-and-Templates.md) for expression syntax.
+See [Variables and Templates](./Variables-and-templates) for expression syntax.
 
 ## `extract` (optional)
 
@@ -324,4 +324,4 @@ If variables extracted in the global configuration are not available in rules, m
 - The variable name in the template matches the named group in the regex
 - The `when` condition checks if the variable is defined before using it
 
-See [Variables and Templates](Variables-and-Templates.md) for more details.
+See [Variables and Templates](./Variables-and-templates) for more details.

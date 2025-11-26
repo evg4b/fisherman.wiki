@@ -7,7 +7,7 @@ All rules support these common fields:
 
 - **`type`** (required) - The rule type identifier
 - **`when`** (optional) - Conditional expression for executing the rule (
-  see [Variables and Templates](Variables-and-Templates.md))
+  see [Variables and Templates](./Variables-and-templates))
 - **`extract`** (optional) - Override global variable extraction for this rule
 
 # Execution Modes
@@ -567,4 +567,4 @@ args = ["test"]
 - Verify variable is defined before using (use `when` condition)
 - Use `{{variable}}` syntax, not `${variable}`
 
-See [Examples](Examples-of-usage.md) for more real-world use cases.
+See [Examples](./Examples-of-usage) for more real-world use cases.

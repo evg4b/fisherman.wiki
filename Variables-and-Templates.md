@@ -574,6 +574,6 @@ args = ["Commit successful!", "Changes committed by {{Username}}"]
 
 # See Also
 
-- [Configuration](Configuration.md) - Configuration file structure and scopes
-- [Rules Reference](Rules.md) - Complete list of available rules
-- [Examples](Examples-of-usage.md) - Real-world usage examples
+- [Configuration](./Configuration) - Configuration file structure and scopes
+- [Rules Reference](./Rules-reference) - Complete list of available rules
+- [Examples](./Examples-of-usage) - Real-world usage examples

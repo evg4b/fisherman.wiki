@@ -74,13 +74,13 @@ fisherman install --force
 
 # Documentation
 
-- [Installation](./Installation.md) - How to install Fisherman
-- [CLI Commands](./CLI-commands.md) - Command-line interface reference
-- [Configuration](./Configuration.md) - Configuration file format and scopes
-- [Rules Reference](./Rules-reference.md) - Complete list of available rules
-- [Variables and Templates](./Variables-and-templates.md) - How to use variables and templates
-- [Examples](./Examples-of-usage.md) - Common use cases and examples
-- [Git Hooks](./Git-hooks.md) - Supported Git hooks reference
+- [Installation](./Installation) - How to install Fisherman
+- [CLI Commands](./CLI-commands) - Command-line interface reference
+- [Configuration](./Configuration) - Configuration file format and scopes
+- [Rules Reference](./Rules-reference) - Complete list of available rules
+- [Variables and Templates](./Variables-and-templates) - How to use variables and templates
+- [Examples](./Examples-of-usage) - Common use cases and examples
+- [Git Hooks](./Git-hooks) - Supported Git hooks reference
 
 # Why Fisherman?
 

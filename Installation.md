@@ -95,7 +95,7 @@ If configured correctly, your hooks will execute and validate the commit.
 
 # Configuration Locations
 
-Fisherman supports three configuration scopes. See [Configuration](Configuration.md) for details.
+Fisherman supports three configuration scopes. See [Configuration](./Configuration) for details.
 
 ## Global Configuration
 
@@ -319,13 +319,13 @@ chmod +x .git/hooks/commit-msg
 
 Now that Fisherman is installed:
 
-1. **Learn about configuration** - Read [Configuration](Configuration.md) to understand how to structure your
+1. **Learn about configuration** - Read [Configuration](./Configuration) to understand how to structure your
    `.fisherman.toml` files
-2. **Explore available rules** - Check [Rules Reference](Rules.md) for all available rule types
-3. **Use variables and templates** - Learn about [Variables and Templates](Variables-and-Templates.md) for dynamic
+2. **Explore available rules** - Check [Rules Reference](./Rules-reference) for all available rule types
+3. **Use variables and templates** - Learn about [Variables and Templates](./Variables-and-templates) for dynamic
    configurations
-4. **See examples** - Browse [Examples](Examples-of-usage.md) for real-world use cases
-5. **Understand Git hooks** - Read [Git Hooks](Git-Hooks.md) for information about available hooks
+4. **See examples** - Browse [Examples](./Examples-of-usage) for real-world use cases
+5. **Understand Git hooks** - Read [Git Hooks](./Git-hooks) for information about available hooks
 
 ---
 

@@ -722,7 +722,7 @@ For most projects, you'll primarily use these hooks:
 
 # See Also
 
-- [Configuration](Configuration.md) - How to configure hooks
-- [Rules Reference](Rules.md) - Available rule types
-- [Examples](Examples-of-usage.md) - Real-world examples
+- [Configuration](Configuration) - How to configure hooks
+- [Rules Reference](Rules) - Available rule types
+- [Examples](Examples-of-usage) - Real-world examples
 - [Git Hooks Documentation](https://git-scm.com/docs/githooks) - Official Git hooks reference

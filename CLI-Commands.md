@@ -378,7 +378,7 @@ git commit -v
 
 # See Also
 
-- [Installation](Installation.md) - How to install Fisherman
-- [Configuration](Configuration.md) - Configuration file format
-- [Rules Reference](Rules.md) - Available rule types
-- [Git Hooks](Git-Hooks.md) - Git hooks reference
+- [Installation](./Installation) - How to install Fisherman
+- [Configuration](./Configuration) - Configuration file format
+- [Rules Reference](./Rules-reference) - Available rule types
+- [Git Hooks](./Git-hooks) - Git hooks reference
