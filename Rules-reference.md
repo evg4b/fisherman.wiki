@@ -604,3 +604,73 @@ destination = "./.github/workflows"
 - Scaffold project files without manual copying
 
 ---
+
+# Git Content Rules
+
+Rules for validating repository content. Typically used with `pre-commit` hooks.
+
+## `suppress-files`
+
+Prevents committing files that match a glob pattern.
+
+**Parameters:**
+
+- `glob` (required) - Glob pattern to check against staged files
+
+**Example - Prevent secrets:**
+
+```toml
+[[hooks.pre-commit]]
+type = "suppress-files"
+glob = "*.secret"
+```
+
+**Success/Failure:**
+
+- **Success:** No staged files match the glob pattern
+- **Failure:** One or more staged files match the glob pattern
+
+**Use cases:**
+
+- Prevent committing sensitive files, large binaries, or specific extensions.
+
+---
+
+## `suppress-string`
+
+Prevents committing changes that contain a specific string or regex pattern in the diff of added lines. Optionally, can be constrained to certain files using a glob pattern.
+
+**Parameters:**
+
+- `regex` (required) - Regular expression pattern to search for in added diff lines
+- `glob` (optional) - Glob pattern to restrict which staged files to inspect
+
+**Example - Check for TODOs:**
+
+```toml
+[[hooks.pre-commit]]
+type = "suppress-string"
+regex = "(?i)TODO"
+```
+
+**Example - Check for console.log in JS/TS:**
+
+```toml
+[[hooks.pre-commit]]
+type = "suppress-string"
+regex = "console\\.log"
+glob = "**/*.{js,ts}"
+```
+
+**Success/Failure:**
+
+- **Success:** No newly added lines match the given regular expression pattern
+- **Failure:** One or more newly added lines match the pattern
+
+**Use cases:**
+
+- Block debug statements (`console.log`, `debugger`, `print()`)
+- Prevent committing "TODO" or "FIXME" comments
+- Enforce strict content guidelines on newly written code
+
+---

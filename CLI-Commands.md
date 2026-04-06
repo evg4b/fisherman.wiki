@@ -153,13 +153,13 @@ hook, but can be useful for testing or debugging.
 ## Syntax
 
 ```bash
-fisherman handle <HOOK> [ARGS...]
+fisherman handle <HOOK> [MESSAGE]
 ```
 
 ## Arguments
 
 - `HOOK` (required) - Name of the Git hook to execute (e.g., `pre-commit`, `commit-msg`)
-- `ARGS` (optional) - Arguments passed by Git to the hook (varies by hook type)
+- `MESSAGE` (optional) - Path to the commit message file (passed by Git to `commit-msg` or `prepare-commit-msg` hooks)
 
 ## Behavior
 
@@ -216,7 +216,7 @@ exec cargo test: some tests failed
 
 - **Internal use**: Typically called by Git hooks installed via `fisherman install`
 - **Manual testing**: Useful for testing hook configuration without triggering Git
-- **Arguments**: Some hooks receive arguments from Git (e.g., `commit-msg` receives path to commit message file)
+- **Arguments**: The `handle` command only accepts a `MESSAGE` argument for hooks that provide a commit message path
 - **Can abort operations**: For hooks that can abort Git operations (e.g., `pre-commit`, `commit-msg`, `pre-push`), a
   failure prevents the Git operation
 
